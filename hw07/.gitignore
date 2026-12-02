@@ -1,0 +1,6 @@
+# The clean tables are the course-provided source; copy them in from "Wildcat Capital Clean/".
+data/clean/
+__pycache__/
+# The repo-wide .gitignore excludes *.csv; HW7 deliverables are CSVs, so re-include them.
+!data/growth_extract.csv
+!reports/*.csv
