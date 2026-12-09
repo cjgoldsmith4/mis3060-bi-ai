@@ -1,6 +1,8 @@
 # ICE 14: The Final Trades Scorecard (2025)
 MIS3060 Business Intelligence with AI | Charlie Goldsmith
 
+**Deployed app:** https://cjgoldsmith4-final-trades.streamlit.app
+
 Scores every 2025 CNBC Halftime Report "Final Trade" over 3, 6 and 12 months against SPY, with a holding-period curve, a follow-the-picks portfolio and a Streamlit app (`app.py`). Prices come from the instructor snapshot (`data/prices_snapshot.csv`, last close 2026-11-24) unless the live toggle is on.
 
 ## Run
@@ -46,6 +48,32 @@ Checked by filtering `prices_snapshot.csv` to the ticker, sorting by date, takin
 
 **A2. Fewer mentions at 12 months.** A pick made after about late November 2025 has not been held 252 trading days by the snapshot's last close, so it is skipped (87 of them), plus 4 with no price. The holding-period curve uses the same 783 mentions at 3, 6, 9 and 12 months; otherwise the 3-month point would include late-2025 picks the 12-month point lacks, and the curve would mix "holding longer" with "a different set of picks."
 
-## Part B (Wednesday, in class)
+## Part B: publish the app
 
-Pre-flight check, deployment, the Task 8 table (app URL, build problems, phone layout note) and exit ticket B1 are still to do.
+### Task 6: pre-flight check
+
+| Check | Result |
+|---|---|
+| Every imported package is in `requirements.txt` | streamlit, pandas, plotly, yfinance listed; numpy comes with pandas |
+| Paths relative to the code file | `market.py` builds `data/` from `Path(__file__).parent` |
+| Data files on GitHub | `data/final_trades_2025.csv` and the 3.4 MB `data/prices_snapshot.csv` committed; no `.venv` |
+| No passwords, API keys or personal files | none found |
+| Python version | 3.14 locally (3.14.7); 3.14 chosen in Advanced settings |
+
+### Task 7–8: deploy and verify
+
+Deployed from `cjgoldsmith4/mis3060-bi-ai`, branch `main`, main file `ice14/app.py`, Python 3.14. The Share panel shows **Make this app public** on.
+
+| App URL | Build problems you fixed | Phone layout note |
+|---|---|---|
+| https://cjgoldsmith4-final-trades.streamlit.app | None; the first build succeeded. Public view with live prices off: 783 of 874 mentions, +16.59% average, −4.12% vs SPY, 37.8% beat SPY, $129,906 P&L, the same as the local run. Follow the picks: $869,000 invested, $970,020 picks, $1,028,958 SPY. All four tabs load with no errors. | At 375 px wide the title wraps to five lines and the four KPI cards stack in one column, so the tabs start about two screens down; a shorter title or two cards per row would bring the charts up. |
+
+Live prices online: with the toggle on, the deployed app kept the snapshot (caption still reads "snapshot CSV, last close 2026-11-24") and showed no error. Yahoo Finance blocks many cloud servers, and the fallback did its job.
+
+## Exit ticket B
+
+**B1. What would you change before deploying the same app with real client data?** This app is public, the repo is public, and the data sits in the repo as CSV files. With real client data I would:
+- Make the repo and the app private, and share the app only with named viewers who sign in (Community Cloud viewer access or a company host behind single sign-on).
+- Take the data out of GitHub: read it at run time from a secured database or storage, with credentials in Streamlit secrets (`.streamlit/secrets.toml`, never committed).
+- Remove or mask personal information the page does not need (names, account numbers), and show aggregates where a detail view is not required.
+- Add access logging and a data-retention rule, and check the firm's compliance and privacy policies before launch.
