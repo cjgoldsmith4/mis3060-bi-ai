@@ -1,6 +1,6 @@
 # HW8: Wildcat Capital Insights, a Multi-Page Streamlit App
 
-**App URL:** _pending deployment on Streamlit Community Cloud_
+**App URL:** https://cjgoldsmith4-wildcat-insights.streamlit.app
 **Folder:** https://github.com/cjgoldsmith4/mis3060-bi-ai/tree/main/hw08
 
 MIS3060 Business Intelligence with AI | Charlie Goldsmith
@@ -80,6 +80,10 @@ Also on screen and tested: Net flows $77.5M (HW7 $77.51M), AUM YoY +19.58%, firm
 | 5 | Caching: data loads once through `@st.cache_data` in `streamlit_app.py`; pages read the cached tables from `st.session_state` and never read a CSV. | No change needed. |
 | 6 | Empty states: no tier, no region, 2020 (first year) and empty client filters all tested on every page: warnings, no tracebacks. | No change needed. |
 | 7 | Deployment: paths built from `__file__`; app runs from the repo root (`streamlit run hw08/streamlit_app.py`, as Community Cloud does); requirements list every import; theme copied to `/.streamlit/config.toml`. | No change needed. |
+
+## Deployment
+
+Deployed on Streamlit Community Cloud from `cjgoldsmith4/mis3060-bi-ai`, branch `main`, main file `hw08/streamlit_app.py`; the Share panel shows **Make this app public** on, and the theme is read from `/.streamlit/config.toml` at the repo root. Check on the deployed app (2024 defaults): Growth Overview shows $12.73B, $77.5M, $2.01B and 0.73%, the same as the local run and the tests; Advisor Explorer, Client Explorer and About load with no errors or warnings. The first build succeeded with no fixes.
 
 ## Known limitations
 
